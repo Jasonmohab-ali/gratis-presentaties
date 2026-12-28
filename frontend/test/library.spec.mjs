@@ -160,3 +160,51 @@ test.describe('bestandsnaam bij de eerste start', () => {
     await expect(page.locator('li a b')).toHaveText(name)
   })
 })
+
+test('zet lokale tekst offline om en bewaart de nieuwe kopie onder de juiste naam', async ({
+  page,
+}) => {
+  await waitForOffline(page)
+  const fouten = []
+  page.on('pageerror', (err) => fouten.push(err.message))
+  const invoer = await readFile(
+    new URL('../../mcp/scriptc/voorbeeld.md', import.meta.url),
+  )
+  const bestanden = page.locator('input[type=file]')
+  await expect(bestanden).toHaveAttribute('accept', '.' + app.ext + ',.md,.txt')
+  await bestanden.setInputFiles({
+    name: 'Beschadigd.md',
+    mimeType: 'text/plain',
+    buffer: Buffer.from([0xc3, 0x28]),
+  })
+  await expect(page.getByRole('main').getByRole('alert')).toContainText('UTF-8')
+  await bestanden.setInputFiles({
+    name: 'Groot.md',
+    mimeType: 'text/plain',
+    buffer: Buffer.alloc(262145, 65),
+  })
+  await expect(page.getByRole('main').getByRole('alert')).toContainText(
+    '256 KiB',
+  )
+  await expect(page.locator('li a')).toHaveCount(0)
+  const naam = 'Buurtmarkt €'
+  await bestanden.setInputFiles({
+    name: naam + '.md',
+    mimeType: 'text/plain',
+    buffer: invoer,
+  })
+  await ready(page)
+  await expect
+    .poll(() => decodeURIComponent(new URL(page.url()).hash))
+    .toContain(naam + '.' + app.ext)
+  await page.goto('/')
+  await expect(page.locator('li a b')).toHaveText(naam + '.' + app.ext)
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    page.locator('li button').first().click(),
+  ])
+  const bytes = await readFile(await download.path())
+  expect(bytes.length).toBeGreaterThan(500)
+  expect(bytes.subarray(0, 2).toString()).toBe(app.ext === 'pdf' ? '%P' : 'PK')
+  expect(fouten).toEqual([])
+})

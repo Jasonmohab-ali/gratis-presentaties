@@ -34,6 +34,7 @@ writeFileSync(
 const attribution = [
   readFileSync('../NOTICE.md', 'utf8'),
   readFileSync('../LICENSE', 'utf8'),
+  readFileSync('../editor/lib/pptx/LICENSE', 'utf8'),
 ]
 for (const name of ['next', 'react', 'react-dom', 'lucide-react']) {
   const file = name === 'next' ? 'license.md' : 'LICENSE'

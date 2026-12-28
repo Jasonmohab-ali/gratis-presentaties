@@ -7,7 +7,7 @@ import { createSTDIOClient, disconnectSTDIOClient } from 'xmcp'
 
 const ext = 'pptx'
 const voorbeeld = `Voorbeeld.${ext}`
-const lijst = 'aanvullen lezen lijst maken vervangen'.split(' ')
+const lijst = 'aanvullen lezen lijst maken van_markdown vervangen'.split(' ')
 const basis = await mkdtemp(join(tmpdir(), 'kantoor-test-'))
 const root = join(basis, 'werkmap')
 const buiten = join(basis, `buiten.${ext}`)
@@ -147,4 +147,31 @@ test('voegt dia’s toe en vervangt tekst alleen op de gekozen dia', async () =>
   assert.match(kopie.dias[2].tekst, /Vragen/)
   await weigert('vervangen', { bron, uitvoer: 'Niets.pptx', dia: 7, zoek: 'Fase', vervang: 'Stap' })
   assert.deepEqual(await readFile(join(root, bron)), bytes)
+})
+
+test('tekst omzetten met het native programma of dezelfde TypeScript-bron', async () => {
+  const bron =
+    '# Buurtmarkt\n- Welkom in het café\n- Prijs € 12,50\n## Programma\nIedereen is welkom.\n'
+  const bestand = `Buurtmarkt.${ext}`
+  const info = await doe('van_markdown', { bron, bestand })
+  const bin = new URL(
+    `../scriptc/dist/kantoor-${ext}${process.platform === 'win32' ? '.exe' : ''}`,
+    import.meta.url,
+  )
+  const { existsSync } = await import('node:fs')
+  assert.equal(info.omzetter, existsSync(bin) ? 'scriptc' : 'TypeScript')
+  const { omzetten } = await import('../scriptc/omzetten.ts')
+  assert.deepEqual(await readFile(join(root, bestand)), Buffer.from(omzetten(bron)))
+  const tekst = JSON.stringify(await doe('lezen', { bestand }))
+  assert.match(tekst, /Buurtmarkt/)
+  assert.match(tekst, /12,50/)
+  await weigert('van_markdown', { bron, bestand })
+  await weigert('van_markdown', { bron: 'Geen kop', bestand: 'Fout.pptx' })
+  await assert.rejects(readFile(join(root, 'Fout.pptx')), { code: 'ENOENT' })
+  const alleen = await start({ KANTOOR_MAP: root, KANTOOR_ALLEEN_LEZEN: '1' })
+  try {
+    await weigert('van_markdown', { bron, bestand: 'Geen.pptx' }, alleen)
+  } finally {
+    await disconnectSTDIOClient(alleen)
+  }
 })

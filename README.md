@@ -51,13 +51,19 @@ flowchart LR
     C -->|Downloaden| D["Eigen PPTX-kopie"]
 ```
 
+## Van een tekstopzet naar PowerPoint
+
+Maak een bewerkbare PPTX-presentatie van een opzet in een tekstbestand. In de app kies je **PPTX of tekst openen**. Het losse Linux-programma `kantoor-pptx` is met [scriptc](https://scriptc.dev/) gecompileerd. Het draait zonder Node.js.
+
+[Voorbeeld en bouwinstructies](SCRIPTC.md) · [Linux x86-64 zonder installatie](https://github.com/Jasonmohab-ali/gratis-presentaties/releases/download/v0.2.0/kantoor-pptx-linux-x64.tar.gz) · [SHA-256](https://github.com/Jasonmohab-ali/gratis-presentaties/releases/download/v0.2.0/kantoor-pptx-linux-x64.sha256)
+
 ## Lokale MCP-server met xmcp
 
 Maak PPTX-dia’s met sprekersnotities, lees een presentatie en voeg dia’s toe in een kopie. Je kiest zelf een werkmap. Bewerkingen leveren een nieuw bestand op. De server heeft geen toegang nodig tot de opslag van je browser.
 
 > Maak twee dia’s over het buurtatelier en zet het tijdstip in de sprekersnotities. Lees de dia’s daarna terug.
 
-[Installatie en voorbeelden](MCP.md) · [MCP-bronpakket](https://github.com/Jasonmohab-ali/gratis-presentaties/releases/download/mcp-v0.1.0/gratis-presentaties-mcp.tar.gz) · [xmcp](https://xmcp.dev/)
+[Installatie en voorbeelden](MCP.md) · [MCP-bronpakket](https://github.com/Jasonmohab-ali/gratis-presentaties/releases/download/v0.2.0/gratis-presentaties-mcp.tar.gz) · [xmcp](https://xmcp.dev/)
 
 ## Zelf bouwen
 
@@ -77,7 +83,7 @@ Open [de lokale webapp](http://127.0.0.1:3000). Publiceer voor eigen hosting all
 <details>
 <summary>Linux-pakket met Vercel Labs Native bouwen</summary>
 
-Gebruik Zig 0.16.0, Git, pkg-config, patch, patchelf, binutils, dpkg-dev en de ontwikkelpakketten voor GTK 4 en WebKitGTK 6. Voer dit vanuit de projectmap uit na de webbuild.
+Gebruik Node.js 24, Clang, Zig 0.16.0, Git, pkg-config, patch, patchelf, binutils, dpkg-dev en de ontwikkelpakketten voor GTK 4 en WebKitGTK 6. Voer dit vanuit de projectmap uit na de webbuild.
 
 ```sh
 git clone https://github.com/vercel-labs/native.git ../native
@@ -110,7 +116,7 @@ De browsertests gebruiken de eerder gebouwde statische app. Met `CHROME_BIN` kun
 
 ## Status en beperkingen
 
-De eerste publieke editie is **0.1.0**. De Nederlandse hoofdinterface is beschikbaar. In gespecialiseerde vensters, foutmeldingen en hulpteksten kunnen nog Engelse of onhandig vertaalde termen staan. De startpagina accepteert één PPTX-bestand per keer tot 100 MiB.
+Versie **0.2.0** voegt lokale bestandsconversie toe. De Nederlandse hoofdinterface is beschikbaar. In gespecialiseerde vensters, foutmeldingen en hulpteksten kunnen nog Engelse of onhandig vertaalde termen staan. De startpagina accepteert één PPTX-bestand per keer tot 100 MiB.
 
 PPTX is het uitwisselingsformaat. Lettertypen, speciale overgangen, complexe animaties en ingesloten media kunnen er in een andere speler anders uitzien. Test de presentatie op het scherm waarop je gaat presenteren.
 

@@ -4,7 +4,7 @@ Maak PPTX-dia’s met sprekersnotities, lees een presentatie en voeg dia’s toe
 
 ## Installatie
 
-Gebruik Node.js 24 met npm. [Download het bronpakket](https://github.com/Jasonmohab-ali/gratis-presentaties/releases/download/mcp-v0.1.0/gratis-presentaties-mcp.tar.gz) en pak het uit. In [de release](https://github.com/Jasonmohab-ali/gratis-presentaties/releases/tag/mcp-v0.1.0) staat ook een SHA-256-controlebestand. Dezelfde instructies werken vanuit [de volledige repository](https://github.com/Jasonmohab-ali/gratis-presentaties). Voer de opdrachten uit in de uitgepakte hoofdmap, waar `MCP.md` staat.
+Gebruik Node.js 24 met npm. [Download het bronpakket](https://github.com/Jasonmohab-ali/gratis-presentaties/releases/download/v0.2.0/gratis-presentaties-mcp.tar.gz) en pak het uit. In [de release](https://github.com/Jasonmohab-ali/gratis-presentaties/releases/tag/v0.2.0) staat ook een SHA-256-controlebestand. Dezelfde instructies werken vanuit [de volledige repository](https://github.com/Jasonmohab-ali/gratis-presentaties). Voer de opdrachten uit in de uitgepakte hoofdmap, waar `MCP.md` staat.
 
 ```sh
 npm ci --prefix editor --include=dev --ignore-scripts
@@ -50,6 +50,19 @@ Een aanroep van `pptx_maken` gebruikt deze invoer.
 }
 ```
 
+## Native omzetter met scriptc
+
+Gebruik `pptx_van_markdown` voor tekst die je rechtstreeks in de aanvraag meegeeft. Begin elke dia met # of ## en een titel. Gebruik per dia maximaal 80 titeltekens, 480 teksttekens en 9 tekstregels. Begin een opsomming met een streepje en een spatie. Geef maximaal 16.000 tekens mee. De uitvoer krijgt een nieuwe naam.
+
+```json
+{
+  "bron": "# Buurtmarkt\n\n- Welkom in het café\n- Prijs € 12,50\n## Programma\n\nIedereen is welkom.",
+  "bestand": "Buurtmarkt.pptx"
+}
+```
+
+De [bouwinstructies voor scriptc](SCRIPTC.md) zijn optioneel. Na de bouw gebruikt deze functie de lokale executable in `mcp/scriptc/dist`. Zonder die executable draait de gedeelde TypeScript-code in de worker. De volledige xmcp-server heeft in beide gevallen Node.js 24 nodig.
+
 ## Gereedschappen
 
 | Naam | Werking |
@@ -59,6 +72,7 @@ Een aanroep van `pptx_maken` gebruikt deze invoer.
 | `pptx_lijst` | Toon maximaal 200 zichtbare PPTX-bestanden in de gekozen werkmap. Geef alleen namen en bestandsgroottes terug. |
 | `pptx_maken` | Maak een nieuwe breedbeeldpresentatie met titels, tekst en optionele sprekersnotities. |
 | `pptx_vervangen` | Vervang een letterlijk stuk tekst binnen tekstfragmenten op één dia of alle dia’s. Laat sprekersnotities intact. |
+| `pptx_van_markdown` | Maak een nieuwe PPTX met een dia per kop en bewerkbare tekstvakken. |
 
 Een nieuwe presentatie krijgt een breedbeeldindeling. Een bestaande presentatie heeft voor nieuwe dia’s een bruikbare inhoudsindeling nodig. Tekst vervangen werkt binnen afzonderlijke tekstfragmenten en laat notities staan. Bekijk de dia’s zelf om regelafbreking, afbeeldingen en overgangen te controleren.
 
@@ -77,4 +91,4 @@ De server schakelt de telemetrie van xmcp uit. Een gekoppelde AI-client kan vrag
 
 De tests verbinden een echte MCP-client via stdio. Ze hebben geen toegang tot je eigen bestanden nodig. Controleer een wijziging ook met `npm run typecheck --prefix mcp`, `npm run lint --prefix mcp` en `npm run format:check --prefix mcp`. Bouw de server opnieuw voordat je test.
 
-[Volledige broncode van de MCP-uitgave](https://github.com/Jasonmohab-ali/gratis-presentaties/tree/mcp-v0.1.0) · [Projectlicentie](LICENSE) · [Overzicht van de kantoorprogramma’s](https://github.com/Jasonmohab-ali/open-source-nederland)
+[Volledige broncode van de MCP-uitgave](https://github.com/Jasonmohab-ali/gratis-presentaties/tree/v0.2.0) · [Projectlicentie](LICENSE) · [Overzicht van de kantoorprogramma’s](https://github.com/Jasonmohab-ali/open-source-nederland)

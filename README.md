@@ -12,7 +12,7 @@
 
 <a href="https://gratis-presentaties.vercel.app"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/images/voorbeeld.png"><img src="docs/images/demo.gif" width="820" alt="Drie dia’s van een buurtproject doorlopen en teruggaan naar de opgeslagen presentatie."></picture></a>
 
-[Open de webapp](https://gratis-presentaties.vercel.app) &nbsp; [Linux downloaden](https://github.com/Jasonmohab-ali/gratis-presentaties/releases/latest/download/gratis-presentaties.deb) &nbsp; [Snelstart](#snelstart) &nbsp; [Zelf bouwen](#zelf-bouwen) &nbsp; [Veelgestelde vragen](#veelgestelde-vragen) &nbsp; [Stilstaand beeld](docs/images/voorbeeld.png)
+[Open de webapp](https://gratis-presentaties.vercel.app) &nbsp; [Linux downloaden](https://github.com/Jasonmohab-ali/gratis-presentaties/releases/latest/download/gratis-presentaties.deb) &nbsp; [Snelstart](#snelstart) &nbsp; [Lokale MCP-server](MCP.md) &nbsp; [Zelf bouwen](#zelf-bouwen) &nbsp; [Veelgestelde vragen](#veelgestelde-vragen) &nbsp; [Stilstaand beeld](docs/images/voorbeeld.png)
 
 </div>
 
@@ -50,6 +50,14 @@ flowchart LR
     C -->|Opnieuw openen| B
     C -->|Downloaden| D["Eigen PPTX-kopie"]
 ```
+
+## Lokale MCP-server met xmcp
+
+Maak PPTX-dia’s met sprekersnotities, lees een presentatie en voeg dia’s toe in een kopie. Je kiest zelf een werkmap. Bewerkingen leveren een nieuw bestand op. De server heeft geen toegang nodig tot de opslag van je browser.
+
+> Maak twee dia’s over het buurtatelier en zet het tijdstip in de sprekersnotities. Lees de dia’s daarna terug.
+
+[Installatie en voorbeelden](MCP.md) · [MCP-bronpakket](https://github.com/Jasonmohab-ali/gratis-presentaties/releases/download/mcp-v0.1.0/gratis-presentaties-mcp.tar.gz) · [xmcp](https://xmcp.dev/)
 
 ## Zelf bouwen
 
